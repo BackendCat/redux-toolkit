@@ -87,6 +87,11 @@ function supportDeepObjects(params: OpenAPIV3.ParameterObject[]): OpenAPIV3.Para
       res.push(obj);
     }
     obj.schema.properties[prop] = p.schema;
+    // nested params such as `filter[age][gte]` share one property, so none of them can make it required
+    if (p.required && p.name === `${name}[${prop}]`) {
+      obj.required = true;
+      (obj.schema.required ??= []).push(prop);
+    }
   }
   return res;
 }

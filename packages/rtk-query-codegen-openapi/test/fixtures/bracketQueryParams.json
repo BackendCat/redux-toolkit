@@ -5,6 +5,40 @@
     "version": "1.0.0"
   },
   "paths": {
+    "/invoices": {
+      "get": {
+        "operationId": "getInvoices",
+        "parameters": [
+          {
+            "name": "filter[year]",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "filter[status]",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page[size]",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/books": {
       "get": {
         "operationId": "getBooks",

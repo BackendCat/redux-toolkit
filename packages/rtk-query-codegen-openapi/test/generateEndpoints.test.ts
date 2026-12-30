@@ -896,6 +896,17 @@ describe('query parameters', () => {
     expect(api).toMatch(/order\?: \{\s*title\?: "asc" \| "desc";\s*\}/);
   });
 
+  it('should keep required `name[prop]` params required when merging them into an object', async () => {
+    const api = await generateEndpoints({
+      apiFile: './fixtures/emptyApi.ts',
+      schemaFile: resolve(__dirname, 'fixtures/bracketQueryParams.json'),
+      filterEndpoints: ['getInvoices'],
+    });
+
+    expect(api).toMatch(/filter: \{\s*year: number;\s*status\?: string;\s*\}/);
+    expect(api).toMatch(/page\?: \{\s*size\?: number;\s*\}/);
+  });
+
   it('should not merge `name[prop]` params into an object when a plain `name` param exists', async () => {
     const api = await generateEndpoints({
       apiFile: './fixtures/emptyApi.ts',
